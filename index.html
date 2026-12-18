@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice buddy</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Practice">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ff6fa5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#1e1027);--card:light-dark(#ffffff,#2b1838);--ink:light-dark(#3a1f45,#fbe9f5);--soft:light-dark(#8a6a96,#c9a9d6);--pink:light-dark(#ff6fa5,#ff86b5);--pinkbg:light-dark(#ffd9e8,#4a2343);--lilac:light-dark(#e6dcff,#3a2a5c);--mint:light-dark(#18b97e,#3fe0a3);--mintbg:light-dark(#cdf7e5,#123d30);--red:light-dark(#ff7a59,#ff9a7f);--line:light-dark(#f2d3e2,#4a3157)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:999px;padding:0 18px;background:var(--lilac);font-weight:800;cursor:pointer}
+button.main{background:var(--pink);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+input,textarea{font-size:16px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;width:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
+.small{font-size:13px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pink);color:#fff;padding:calc(22px + env(safe-area-inset-top)) env(safe-area-inset-right) 64px env(safe-area-inset-left);position:relative;overflow:hidden}
+header h1{font-size:clamp(32px,7vw,48px)}
+header p{margin:6px 0 0;opacity:.95;font-weight:600}
+.staff{position:absolute;inset:auto 0 18px 0;height:40px;opacity:.35;pointer-events:none}
+nav{margin-top:-40px;position:relative}
+nav .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:6px}
+nav button{background:transparent;border-radius:16px;padding:6px 4px;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.2}
+nav button svg{width:22px;height:22px}
+nav button[aria-selected=true]{background:var(--pinkbg);color:var(--pink)}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Practice buddy ♪</h1>
+    <p id="hello">Sing, track, and keep your streak going</p>
+  </div>
+  <svg class="staff" viewBox="0 0 400 40" preserveAspectRatio="none"><g stroke="#fff" stroke-width="1.5"><line x1="0" y1="4" x2="400" y2="4"/><line x1="0" y1="12" x2="400" y2="12"/><line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="28" x2="400" y2="28"/><line x1="0" y1="36" x2="400" y2="36"/></g></svg>
+</header>
+<nav class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="tuner" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Tuner</button>
+    <button role="tab" data-tab="music" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Music</button>
+    <button role="tab" data-tab="timer" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Timer</button>
+    <button role="tab" data-tab="habits" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Habits</button>
+  </div>
+</nav>
+
+<style>
+main{padding:18px 0 calc(48px + env(safe-area-inset-bottom))}
+.tuner{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.big{text-align:center;padding:26px 18px;transition:background .25s}
+.big.ok{background:var(--mintbg);border-color:var(--mint)}
+.note{font-family:Fredoka,sans-serif;font-size:clamp(84px,24vw,140px);font-weight:700;line-height:1}
+.note sub{font-size:.38em;vertical-align:baseline;color:var(--soft)}
+.big.ok .note{color:var(--mint)}
+.hz{color:var(--soft);font-weight:600}
+.meter{position:relative;height:56px;margin:18px auto 6px;max-width:520px}
+.meter .scale{position:absolute;inset:24px 0 auto;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--red),var(--pinkbg) 40%,var(--mint) 47%,var(--mint) 53%,var(--pinkbg) 60%,var(--red))}
+.meter .needle{position:absolute;left:50%;top:6px;width:6px;height:44px;margin-left:-3px;border-radius:6px;background:var(--ink);transition:left .12s}
+.meter .lbl{position:absolute;top:36px;font-size:13px;color:var(--soft)}
+.status{font-weight:800;font-size:18px;min-height:28px}
+.big.ok .status{color:var(--mint)}
+.warn{background:var(--pinkbg);border-radius:16px;padding:12px 14px;font-size:15px}
+</style>
+<main class="wrap">
+<section id="tuner" class="tuner">
+  <div class="card big" id="tunerCard">
+    <div class="note" id="noteName">–</div>
+    <div class="hz" id="hzOut">Tap start and sing a note</div>
+    <div class="meter" aria-hidden="true">
+      <div class="scale"></div><div class="needle" id="needle"></div>
+      <span class="lbl" style="left:0">flat</span><span class="lbl" style="left:calc(50% - 22px)">in tune</span><span class="lbl" style="right:0">sharp</span>
+    </div>
+    <div class="status" id="tuneStatus" aria-live="polite"></div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button class="main" id="micBtn">Start listening</button>
+      <label class="small" style="display:flex;gap:6px;align-items:center">Tolerance <select id="tol" style="min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 8px"><option value="10">±10¢ strict</option><option value="20" selected>±20¢ normal</option><option value="35">±35¢ relaxed</option></select></label>
+    </div>
+    <p class="warn" id="micWarn" hidden></p>
+  </div>
+  <div class="card">
+    <h3>Check a recording</h3>
+    <p class="small" style="margin:6px 0 10px">Record yourself with your voice memos app, then pick the file. You'll see every note you sang and whether it was in tune.</p>
+    <input type="file" id="recFile" accept="audio/*,video/*">
+    <div id="recOut" class="chips" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<style>
+.music{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.music{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.sheet{background:#fff;border-radius:16px;min-height:320px;display:grid;place-items:center;overflow:hidden;border:2px solid var(--line)}
+.sheet canvas{width:100%;height:auto;display:block}
+.sheet .empty{color:#8a6a96;text-align:center;padding:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--lilac);font-weight:800;font-family:Fredoka,sans-serif;font-size:18px;transition:all .2s}
+.chip.page{background:transparent;border:2px dashed var(--line);font-size:13px;font-family:Nunito}
+.chip.done{background:var(--mintbg);color:var(--mint)}
+.chip.now{background:var(--pink);color:#fff;transform:scale(1.15)}
+.chip.now.hit{background:var(--mint)}
+.chip.off{background:var(--pinkbg);color:var(--red)}
+.follow{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:var(--pinkbg);margin:12px 0;transition:background .2s}
+.follow.ok{background:var(--mintbg)}
+.follow b{font-family:Fredoka,sans-serif;font-size:40px;line-height:1}
+</style>
+<section id="music" class="music" hidden>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h3>Your sheet music</h3>
+      <label class="small"><input type="file" id="pdfFile" accept="application/pdf" style="max-width:240px"></label>
+    </div>
+    <div class="sheet" id="sheet"><div class="empty">Choose a PDF of your sheet music<br>to show it here ♫</div></div>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button id="prevPg" aria-label="Previous page">‹ Prev</button>
+      <span id="pgOut" class="small">Page – / –</span>
+      <button id="nextPg" aria-label="Next page">Next ›</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Follow along</h3>
+    <p class="small" style="margin:6px 0 10px">Type the notes of your piece (or one tricky line) with spaces in between. Add <b>p2</b> where page 2 starts and the music turns the page for you. Leave off the number (just <b>C D E</b>) to match any octave.</p>
+    <textarea id="notesIn" rows="3">C4 D4 E4 F4 G4 G4 A4 A4 G4 p2 F4 F4 E4 E4 D4 D4 C4</textarea>
+    <p class="small" style="margin:4px 0 0">Sample notes are filled in so you can try it.</p>
+    <div class="follow" id="followBox"><b id="fNote">C4</b><div><div style="font-weight:800" id="fMsg">Sing this note next</div><div class="small" id="fProg">Note 1 of –</div></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="main" id="followBtn">Start following</button>
+      <button id="restartBtn">Back to start</button>
+      <button id="skipBtn">Skip note</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.timer{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.timer{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.clock{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:6px auto 14px}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.clock .t b{font-family:Fredoka,sans-serif;font-size:clamp(44px,13vw,64px);line-height:1}
+.stat{font-family:Fredoka,sans-serif;font-size:44px;line-height:1;color:var(--pink)}
+.bounce{display:inline-block}
+.running .bounce{animation:hop 1s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-6px) rotate(-8deg)}}
+</style>
+<section id="timer" class="timer" hidden>
+  <div class="card" style="text-align:center" id="timerCard">
+    <div class="clock">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--pinkbg)" stroke-width="12"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="var(--pink)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+      <div class="t"><div><span class="bounce" style="font-size:28px">♪</span><br><b id="clockOut">00:00</b><div class="small" id="clockSub">this session</div></div></div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="main" id="startT">Start practicing</button>
+      <button id="resetT">Reset</button>
+    </div>
+    <p class="small" id="tMsg" style="margin:10px 0 0">Your minutes are added to today's habit when you pause.</p>
+  </div>
+  <div class="card">
+    <h3>Today</h3>
+    <div class="stat" id="todayMin" style="margin:12px 0 4px">0 min</div>
+    <div class="small" id="goalMsg">Goal: 20 min</div>
+    <div style="height:14px;background:var(--pinkbg);border-radius:10px;margin:12px 0;overflow:hidden"><div id="goalBar" style="height:100%;width:0;background:var(--mint);border-radius:10px;transition:width .4s"></div></div>
+    <label for="goalIn" style="font-weight:800">Daily goal (minutes)</label>
+    <input id="goalIn" type="number" min="1" max="600" value="20" inputmode="numeric" style="margin-top:6px">
+  </div>
+</section>
+
+<style>
+.habits{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.cal .dow{text-align:center;font-size:13px;color:var(--soft);font-weight:800}
+.day{aspect-ratio:1;border-radius:14px;background:var(--bg);border:2px solid var(--line);padding:0;min-height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px;line-height:1.1}
+.day.on{background:var(--mintbg);border-color:var(--mint);color:var(--mint)}
+.day.on::after{content:"♪";font-size:16px}
+.day.today{border-color:var(--pink);border-width:3px}
+.day.future{opacity:.4}
+.day small{font-size:11px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.stats .stat{font-size:clamp(30px,8vw,44px)}
+</style>
+<section id="habits" class="habits" hidden>
+  <div class="card stats">
+    <div><div class="stat" id="streak">0</div><div class="small">day streak</div></div>
+    <div><div class="stat" id="monthDays">0</div><div class="small">days this month</div></div>
+    <div><div class="stat" id="totalHrs">0</div><div class="small">hours total</div></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <button id="prevM" aria-label="Previous month">‹</button>
+      <h2 id="monthName" style="font-size:26px">Month</h2>
+      <button id="nextM" aria-label="Next month">›</button>
+    </div>
+    <div class="cal" id="cal"></div>
+    <p class="small" style="margin:12px 0 0">Tap a day to mark that you practiced. Days with timer minutes get marked on their own. <span id="saveState"></span></p>
+  </div>
+</section>
+</main>
+
+<script src="pdf.min.js"></script>
+<script src="pdf.worker.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function show(t){tabs.forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);$(b.dataset.tab).hidden=!on});if(t==='habits')renderCal()}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+
+/* ---------- pitch detection ---------- */
+function detect(buf,sr){
+  let n=buf.length,rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];
+  if(Math.sqrt(rms/n)<0.012)return -1;
+  let a=0,b=n-1;const th=0.2;
+  for(let i=0;i<n/2;i++)if(Math.abs(buf[i])<th){a=i;break}
+  for(let i=1;i<n/2;i++)if(Math.abs(buf[n-i])<th){b=n-i;break}
+  const x=buf.slice(a,b);n=x.length;if(n<64)return -1;
+  const c=new Float32Array(n);
+  for(let l=0;l<n;l++){let s=0;for(let i=0;i<n-l;i++)s+=x[i]*x[i+l];c[l]=s}
+  let d=0;while(d<n-1&&c[d]>c[d+1])d++;
+  let mv=-1,mp=-1;for(let i=d;i<n;i++)if(c[i]>mv){mv=c[i];mp=i}
+  if(mp<1||mp>=n-1)return -1;
+  const x1=c[mp-1],x2=c[mp],x3=c[mp+1],A=(x1+x3-2*x2)/2,B=(x3-x1)/2;
+  const T=A?mp-B/(2*A):mp;const f=sr/T;
+  return f>60&&f<1500?f:-1;
+}
+const toMidi=f=>69+12*Math.log2(f/440);
+const nameOf=m=>{const r=Math.round(m);return{pc:((r%12)+12)%12,oct:Math.floor(r/12)-1,cents:Math.round((m-r)*100),r}};
+const tol=()=>+$('tol').value;
+
+/* ---------- live tuner ---------- */
+let ctx,an,buf,raf,listening=false,lastT=0,smooth=null;
+function showPitch(f){
+  const card=$('tunerCard');
+  if(f<0){$('tuneStatus').textContent=listening?'Listening…':'';card.classList.remove('ok');return}
+  const m=toMidi(f);smooth=smooth==null||Math.abs(m-smooth)>0.7?m:smooth*0.7+m*0.3;
+  const n=nameOf(smooth);
+  $('noteName').innerHTML=NAMES[n.pc]+'<sub>'+n.oct+'</sub>';
+  $('hzOut').textContent=f.toFixed(1)+' Hz · '+(n.cents>0?'+':'')+n.cents+' cents';
+  $('needle').style.left=(50+Math.max(-50,Math.min(50,n.cents)))+'%';
+  const ok=Math.abs(n.cents)<=tol();card.classList.toggle('ok',ok);
+  $('tuneStatus').textContent=ok?'Right on pitch! ✿':n.cents<0?'A little flat, go up':'A little sharp, go down';
+}
+function loop(t){
+  an.getFloatTimeDomainData(buf);
+  const f=detect(buf,ctx.sampleRate),dt=lastT?t-lastT:16;lastT=t;
+  showPitch(f);feed(f>0?toMidi(f):null,dt);
+  raf=requestAnimationFrame(loop);
+}
+async function startMic(){
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+    const src=ctx.createMediaStreamSource(s);an=ctx.createAnalyser();an.fftSize=2048;buf=new Float32Array(an.fftSize);src.connect(an);
+    window._stream=s;listening=true;$('micBtn').textContent='Stop listening';$('micWarn').hidden=true;raf=requestAnimationFrame(loop);
+    return true;
+  }catch(e){
+    $('micWarn').hidden=false;
+    $('micWarn').textContent='Practice buddy can’t hear you yet. On iPhone, open Settings › Apps › Safari › Microphone and choose Ask or Allow, then try again. You can also use “Check a recording” below.';
+    return false;
+  }
+}
+function stopMic(){listening=false;cancelAnimationFrame(raf);window._stream?.getTracks().forEach(t=>t.stop());$('micBtn').textContent='Start listening';showPitch(-1);$('tunerCard').classList.remove('ok')}
+$('micBtn').addEventListener('click',()=>listening?stopMic():startMic());
+
+/* ---------- recording check ---------- */
+$('recFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;const out=$('recOut');out.textContent='Listening to your recording…';
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    const ab=await ac.decodeAudioData(await file.arrayBuffer());
+    const d=ab.getChannelData(0),sr=ab.sampleRate,hop=1024,N=2048,frames=[];
+    for(let i=0;i+N<d.length;i+=hop){const f=detect(d.subarray(i,i+N),sr);frames.push(f>0?toMidi(f):null)}
+    const seg=[];let cur=null;
+    for(const m of frames){
+      if(m==null){cur=null;continue}
+      const r=Math.round(m);
+      if(cur&&cur.r===r){cur.list.push(m)}else{cur={r,list:[m]};seg.push(cur)}
+    }
+    const notes=seg.filter(s=>s.list.length>=4);
+    if(!notes.length){out.textContent='No clear notes found. Try a louder recording with less background noise.';return}
+    out.innerHTML=notes.map(s=>{const avg=s.list.reduce((a,b)=>a+b,0)/s.list.length,n=nameOf(avg),ok=Math.abs(n.cents)<=tol();
+      return `<span class="chip ${ok?'done':'off'}" title="${n.cents} cents">${NAMES[n.pc]}${n.oct} <small>${ok?'✓':(n.cents>0?'+':'')+(ok?'':n.cents)}</small></span>`}).join('');
+    const good=notes.filter(s=>{const avg=s.list.reduce((a,b)=>a+b,0)/s.list.length;return Math.abs(nameOf(avg).cents)<=tol()}).length;
+    out.insertAdjacentHTML('afterbegin',`<p style="width:100%;margin:0 0 6px;font-weight:800">${good} of ${notes.length} notes in tune ${good/notes.length>.7?'✿':''}</p>`);
+    if(seq.length){resetFollow();for(const m of frames)feed(m,hop/sr*1000);$('music').hidden||null}
+  }catch(err){out.textContent='Couldn’t read that file. Try an .mp3, .m4a or .wav recording.'}
+});
+
+/* ---------- sheet music ---------- */
+let pdf=null,pg=1,rendering=false;
+async function renderPage(){
+  if(!pdf||rendering)return;rendering=true;
+  const page=await pdf.getPage(pg),sheet=$('sheet');
+  const w=sheet.clientWidth||600,vp0=page.getViewport({scale:1}),scale=w/vp0.width*(window.devicePixelRatio||1);
+  const vp=page.getViewport({scale}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+  await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  sheet.replaceChildren(cv);$('pgOut').textContent=`Page ${pg} / ${pdf.numPages}`;rendering=false;
+}
+$('pdfFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!window.pdfjsLib){$('sheet').innerHTML='<div class="empty">The PDF reader didn’t load. Check your connection and reopen the page.</div>';return}
+  try{pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;pg=1;renderPage()}
+  catch(err){$('sheet').innerHTML='<div class="empty">Couldn’t open that PDF.</div>'}
+});
+const goPage=p=>{if(!pdf)return;pg=Math.max(1,Math.min(pdf.numPages,p));renderPage()};
+$('prevPg').addEventListener('click',()=>goPage(pg-1));
+$('nextPg').addEventListener('click',()=>goPage(pg+1));
+
+/* ---------- follow along ---------- */
+const FL={DB:'C#',EB:'D#',GB:'F#',AB:'G#',BB:'A#',CB:'B',FB:'E',ES:'F',BS:'C'};
+const PC={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
+let seq=[],idx=0,hold=0,following=false;
+function parse(){
+  seq=$('notesIn').value.trim().split(/[\s,]+/).filter(Boolean).map(t=>{
+    const p=t.match(/^p(\d+)$/i);if(p)return{page:+p[1],label:'page '+p[1]};
+    const m=t.match(/^([A-Ga-g])([#♯b♭]?)(-?\d)?$/);if(!m)return null;
+    let n=m[1].toUpperCase()+(m[2]==='#'||m[2]==='♯'?'#':m[2]?'B':'');
+    if(n.length===2&&n[1]==='B')n=FL[n]||n;
+    const pc=PC[n];if(pc==null)return null;
+    const oct=m[3]!=null?+m[3]:null;
+    return{pc,oct,label:NAMES[pc]+(oct??'')};
+  }).filter(Boolean);
+  idx=0;skipPages();drawChips();
+}
+function skipPages(){while(seq[idx]&&seq[idx].page){goPage(seq[idx].page);idx++}}
+function drawChips(hit){
+  const notes=seq.filter(s=>!s.page).length,done=seq.slice(0,idx).filter(s=>!s.page).length;
+  $('chips').innerHTML=seq.map((s,i)=>`<span class="chip ${s.page?'page':''} ${i<idx?'done':''} ${i===idx?'now'+(hit?' hit':''):''}">${s.label}</span>`).join('');
+  const cur=seq[idx];
+  $('fNote').textContent=cur?cur.label:'✿';
+  $('fProg').textContent=cur?`Note ${done+1} of ${notes}`:`All ${notes} notes done!`;
+  if(!cur){$('fMsg').textContent='You finished the piece! 🎉'.replace(' 🎉','');$('followBox').classList.add('ok')}
+}
+function matches(s,m){const n=nameOf(m);if(n.pc!==s.pc)return false;if(s.oct!=null&&n.oct!==s.oct)return false;return Math.abs(n.cents)<=Math.max(tol(),30)}
+function feed(m,dt){
+  if(!following&&!listening)return;
+  const cur=seq[idx];if(!cur||m==null){hold=Math.max(0,hold-dt);return}
+  const box=$('followBox');
+  if(matches(cur,m)){
+    hold+=dt;box.classList.add('ok');$('fMsg').textContent='Yes! Hold it…';drawChips(true);
+    if(hold>220){idx++;hold=0;skipPages();drawChips()}
+  }else{
+    hold=0;box.classList.remove('ok');
+    const n=nameOf(m);$('fMsg').textContent=`You’re on ${NAMES[n.pc]}${n.oct} — aim for ${cur.label}`;
+  }
+}
+function resetFollow(){parse();$('followBox').classList.remove('ok');$('fMsg').textContent='Sing this note next';}
+$('notesIn').addEventListener('input',resetFollow);
+$('restartBtn').addEventListener('click',()=>{resetFollow();if(seq.find(s=>s.page))goPage(1)});
+$('skipBtn').addEventListener('click',()=>{if(seq[idx]){idx++;skipPages();drawChips()}});
+$('followBtn').addEventListener('click',async()=>{
+  if(following){following=false;stopMic();$('followBtn').textContent='Start following';return}
+  if(listening||await startMic()){following=true;$('followBtn').textContent='Stop following'}
+  else{$('fMsg').textContent='Allow the microphone to follow along (see the Tuner tab)'}
+});
+parse();
+
+/* ---------- data (habits + minutes) ---------- */
+let data={days:{},marks:{},goal:20};let db=null,docRef=null,loaded=false;
+try{const s=JSON.parse(localStorage.getItem('pb-data')||'null');if(s)data=Object.assign(data,s)}catch(e){}
+let saveT;
+function save(){
+  try{localStorage.setItem('pb-data',JSON.stringify(data))}catch(e){}
+  if(docRef&&loaded){clearTimeout(saveT);saveT=setTimeout(()=>docRef.set(JSON.parse(JSON.stringify(data))).then(()=>$('saveState').textContent='Saved ✓').catch(()=>$('saveState').textContent='Saved on this device'),600)}
+}
+(async()=>{
+  try{
+    db=await window.claude?.use?.('db');if(!db)return;
+    docRef=db.doc('practice/me');
+    const t=setTimeout(()=>{},10000);
+    const snap=await docRef.get();clearTimeout(t);
+    if(snap.exists){const r=snap.data();data={days:{...data.days,...(r.days||{})},marks:{...data.marks,...(r.marks||{})},goal:r.goal||data.goal}}
+    loaded=true;$('goalIn').value=data.goal;updateToday();renderCal();save();
+  }catch(e){}
+})();
+
+/* ---------- timer ---------- */
+let run=null,acc=0,tick;
+try{const t=JSON.parse(localStorage.getItem('pb-timer')||'null');if(t){acc=t.acc||0;run=t.run||null}}catch(e){}
+const elapsed=()=>acc+(run?Date.now()-run:0);
+function fmt(ms){const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':'+pad(m):pad(m))+':'+pad(s%60)}
+function drawTimer(){
+  const e=elapsed();$('clockOut').textContent=fmt(e);
+  const goalMs=data.goal*60000,todayMs=(data.days[dkey(new Date())]||0)*60000+e;
+  $('ring').style.strokeDashoffset=326.7*(1-Math.min(1,todayMs/goalMs));
+  $('timerCard').classList.toggle('running',!!run);
+}
+function persistT(){try{localStorage.setItem('pb-timer',JSON.stringify({acc,run}))}catch(e){}}
+function logTime(){
+  const min=elapsed()/60000;if(min<0.05)return;
+  const k=dkey(new Date());data.days[k]=Math.round(((data.days[k]||0)+min)*10)/10;acc=0;run=run?Date.now():null;save();updateToday();
+}
+$('startT').addEventListener('click',()=>{
+  if(run){acc+=Date.now()-run;run=null;logTime();$('startT').textContent='Keep practicing';$('tMsg').textContent='Nice work! Added to today ✿'}
+  else{run=Date.now();$('startT').textContent='Pause';$('tMsg').textContent='Practicing… you’ve got this!'}
+  persistT();drawTimer();
+});
+$('resetT').addEventListener('click',()=>{if(run){acc+=Date.now()-run;run=null;logTime()}acc=0;persistT();$('startT').textContent='Start practicing';drawTimer()});
+tick=setInterval(()=>{if(run)drawTimer()},500);
+if(run)$('startT').textContent='Pause';
+function updateToday(){
+  const m=data.days[dkey(new Date())]||0;
+  $('todayMin').textContent=(m<10?m.toFixed(1).replace('.0',''):Math.round(m))+' min';
+  $('goalMsg').textContent=m>=data.goal?`Goal of ${data.goal} min reached! ✿`:`Goal: ${data.goal} min · ${Math.ceil(data.goal-m)} to go`;
+  $('goalBar').style.width=Math.min(100,m/data.goal*100)+'%';
+  $('hello').textContent=m>0?`You’ve practiced ${Math.round(m)} min today ♪`:'Sing, track, and keep your streak going';
+  drawTimer();
+}
+$('goalIn').addEventListener('change',()=>{const g=Math.max(1,Math.min(600,+$('goalIn').value||20));data.goal=g;save();updateToday()});
+$('goalIn').value=data.goal;updateToday();
+
+/* ---------- habit calendar ---------- */
+let view=new Date();view.setDate(1);
+const practiced=k=>data.marks[k]===true||(data.marks[k]!==false&&(data.days[k]||0)>0);
+function renderCal(){
+  const y=view.getFullYear(),mo=view.getMonth(),today=dkey(new Date());
+  $('monthName').textContent=view.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const first=new Date(y,mo,1).getDay(),len=new Date(y,mo+1,0).getDate();
+  let h=['S','M','T','W','T','F','S'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div></div>'.repeat(first);
+  let count=0;
+  for(let d=1;d<=len;d++){
+    const k=`${y}-${pad(mo+1)}-${pad(d)}`,on=practiced(k),fut=k>today,min=data.days[k];if(on)count++;
+    h+=`<button class="day ${on?'on':''} ${k===today?'today':''} ${fut?'future':''}" data-k="${k}" ${fut?'disabled':''} aria-pressed="${on}" aria-label="${k}${on?', practiced':''}">${d}${min?`<small>${Math.round(min)}m</small>`:''}</button>`;
+  }
+  $('cal').innerHTML=h;$('monthDays').textContent=count;
+  let s=0,c=new Date();if(!practiced(dkey(c)))c.setDate(c.getDate()-1);
+  while(practiced(dkey(c))){s++;c.setDate(c.getDate()-1)}
+  $('streak').textContent=s;
+  $('totalHrs').textContent=(Object.values(data.days).reduce((a,b)=>a+b,0)/60).toFixed(1).replace('.0','');
+}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;const k=b.dataset.k;data.marks[k]=!practiced(k);save();renderCal()});
+$('prevM').addEventListener('click',()=>{view.setMonth(view.getMonth()-1);renderCal()});
+$('nextM').addEventListener('click',()=>{view.setMonth(view.getMonth()+1);renderCal()});
+renderCal();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateToday();renderCal()}});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
